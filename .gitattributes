@@ -1,0 +1,42 @@
+# Normalise line endings so contributors on Windows, macOS and Linux do not
+# produce whole-file diffs just by saving. Text files are stored with LF in the
+# repository and checked out with the platform's native ending.
+* text=auto
+
+# Files that must keep LF even on Windows: shell scripts and anything a Linux
+# container executes would break with CRLF.
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.conf      text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Explicitly text, for correct diffing.
+*.py    text
+*.js    text
+*.jsx   text
+*.json  text
+*.css   text
+*.html  text
+*.md    text
+*.yml   text
+*.yaml  text
+*.txt   text
+
+# Binary: never diff or line-ending-convert these.
+*.sav   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.svg   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+
+# Collapse generated files in pull request diffs.
+package-lock.json linguist-generated=true
+
+# Reference corpus, not application code -- keep it out of language stats.
+dataset/** linguist-documentation=true

@@ -1,0 +1,36 @@
+[MAIN]
+# pylint-django teaches pylint about Django's metaclass magic (Model.objects,
+# implicit fields, and so on). Without it the codebase produces dozens of
+# false positives.
+load-plugins = pylint_django
+django-settings-module = fake_news.settings
+
+ignore = migrations
+ignore-paths = ^.*/(node_modules|\.venv|venv|fakeENV)/.*$
+
+jobs = 0
+
+[MESSAGES CONTROL]
+disable =
+    # The Django app package is named appFakeNews. The name is baked into the
+    # app label, the migration history and the existing database tables, so it
+    # cannot be renamed to snake_case without a data migration.
+    invalid-name,
+    # Django models, serializers, Meta classes and AppConfigs are declarative
+    # by design and legitimately expose fewer than two public methods.
+    too-few-public-methods,
+    # Duplication across migration files is generated, not authored.
+    duplicate-code
+
+[FORMAT]
+max-line-length = 100
+
+[DESIGN]
+max-args = 6
+max-attributes = 10
+
+[BASIC]
+good-names = i, j, k, ex, _, pk, id, db, f
+
+[REPORTS]
+score = yes

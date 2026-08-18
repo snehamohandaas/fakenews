@@ -1,0 +1,22 @@
+# Core framework
+Django==5.2.5
+djangorestframework==3.16.1
+django-cors-headers==4.7.0
+python-dotenv==1.1.1
+
+# Database driver (MySQL). Not needed when running on the SQLite default.
+mysqlclient==2.2.7
+
+# Machine learning. These versions must match the ones used to train the
+# artefacts in Model/ -- unpickling fails across incompatible versions.
+scikit-learn==1.2.2
+numpy==1.26.4
+scipy==1.16.1
+joblib==1.5.1
+threadpoolctl==3.6.0
+
+# HTTP client, used for reCAPTCHA verification
+requests==2.32.5
+
+# WSGI server for production
+gunicorn==23.0.0

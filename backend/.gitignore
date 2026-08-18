@@ -1,0 +1,29 @@
+# Python cache / compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+env/
+venv/
+.venv/
+fakeENV/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+staticfiles/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime CSV exports contain personal data and are never committed.
+CSV/*
+!CSV/.gitkeep
+
+# Test/coverage artefacts
+.coverage
+htmlcov/
